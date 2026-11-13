@@ -22,9 +22,9 @@ If you are not familiar with Git, you can upload your documents to this [shared 
 ## Examples and testing
 
 Examples of Markdown resource files for Partiels are available in the Partiels repository:
-- [Analysis Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-beta14/BinaryData/Neuralyzer/Tutorials/Analysis%20Workflows.md)
-- [Graphical Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-beta14/BinaryData/Neuralyzer/Tutorials/Graphical%20Workflows.md)
-- [Technical Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-beta14/BinaryData/Neuralyzer/Tutorials/Technical%20Workflows.md)
-- [FFT](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-beta14/BinaryData/Neuralyzer/Tutorials/How%20to%20configure%20a%20Fourier%20transform%20spectrogram.md)
+- [Analysis Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-rc1/BinaryData/Neuralyzer/Tutorials/Analysis%20Workflows.md)
+- [Graphical Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-rc1/BinaryData/Neuralyzer/Tutorials/Graphical%20Workflows.md)
+- [Technical Workflows](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-rc1/BinaryData/Neuralyzer/Tutorials/Technical%20Workflows.md)
+- [FFT](https://github.com/Ircam-Partiels/Partiels/blob/dev/neuralyzer-rc1/BinaryData/Neuralyzer/Tutorials/How%20to%20configure%20a%20Fourier%20transform%20spectrogram.md)
 
 With Partiels, resources can be tested without modifying the application: add Markdown files to the `Context` directory (revealed from the agent settings), click the reload button, and check what `search_docs` returns for representative queries. You can try this feature with the [latest development version](https://github.com/orgs/Ircam-Partiels/discussions/348).
