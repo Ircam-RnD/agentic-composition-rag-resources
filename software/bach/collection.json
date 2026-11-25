@@ -1,0 +1,6 @@
+{
+  "id": "bach",
+  "title": "bach",
+  "kind": "software",
+  "description": "Use of the bach library for Max (bach.roll, bach.score) for computer-aided composition."
+}
