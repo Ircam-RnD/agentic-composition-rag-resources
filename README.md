@@ -12,6 +12,7 @@ Resource quality directly determines retrieval quality. Resources should be writ
 - Keep sections short and self-contained (in the reference implementation, chunks are limited to 1200 characters).
 - Use the terms users are likely to employ in their requests, including synonyms and keywords.
 - Avoid splitting definitions, procedures, or lists across sections.
+- Give every image a descriptive alternative text, and describe in the text what the model must know from the image (see [Images](#images)).
 
 ## Organization
 
@@ -34,14 +35,35 @@ practices/
 {
   "id": "partiels",
   "title": "Partiels",
-  "kind": "software",
   "description": "One sentence displayed to the user in Sake."
 }
 ```
 
-- `id` is a unique slug, `title` is the name shown to the user and to the model, and `kind` is `software` (in `software/`) or `practice` (in `practices/`).
+- `id` is a unique slug (lowercase letters and digits separated by single dashes, for instance `spectral-analysis`), `title` is the name shown to the user and to the model, and `description` is optional.
+- A directory is a collection if it contains a `collection.json` file. The `software` and `practices` directories are a convention of this repository to organize the collections; Sake finds the collections at any depth. Do not put a collection in another collection: its `collection.json` file would be ignored.
+- A collection whose `collection.json` is not valid, or whose identifier is already used, is ignored (Sake reports it).
 - Every `.md` file of the collection is indexed, except `README.md` files, which are meant for contributors. The document name is the relative path of the file without extension, so name files descriptively (for instance `Analysis Workflows.md`).
-- Documentation that an application already exposes through its MCP server (for instance the Partiels manual) does not need to be copied here: Sake reads it from the application and adds it to the collection with the same `id`.
+- Documentation that an application already exposes through its MCP server (for instance the Partiels manual) does not need to be copied here: Sake reads it from the application as a collection of its own (`partiels-app` for Partiels), independent of the collections of this repository. Do not use the identifier of the collection of an MCP server in this repository: Sake would ignore the collection of the server.
+
+## Images
+
+Documents can include images (diagrams, screenshots, scores) with the usual Markdown syntax: `![Window size parameter of the spectrogram](images/window-size.png)`.
+
+- Put the images in the collection directory (for instance in an `images` subdirectory) and reference them with a path relative to the document. A path that leaves the collection directory (`../`) is ignored.
+- Use PNG, JPEG, WebP, or GIF files, and keep them small (screenshots cropped to what matters): Sake reduces the images that it sends to the model to 1568 pixels on their longest side.
+- Images from the internet (`https://...`) are not downloaded, since Sake works offline: they remain simple links.
+- An image that cannot be used (missing file, unsupported format, path outside the collection) is replaced by its alternative text, and `sake-cli search` and `sake-cli eval` report it as a warning.
+
+## Links
+
+Documents can link to the other documents of the collection, to their sections, and to the media files of the collection with a path relative to the document: `[the export](Export.md)`, `[CSV export](Export.md#export-the-results-to-a-csv-file)`, `[the section](#window-size)`, or `[listen](sounds/example.wav)`.
+
+- The search only uses the text of a link and its optional title, not its destination.
+- Sake replaces these links with the URIs of the resources (`sake://partiels/Export#export-the-results-to-a-csv-file`), so that the model can load the linked document or section with `load_docs`. The anchor of a section is its heading in lowercase, with dashes between the words.
+- The supported media files are the images (PNG, JPEG, WebP, GIF) and the sounds (WAV, AIFF, FLAC, MP3, Ogg, M4A).
+- Links to the internet (`https://...`, `mailto:...`) are kept as they are.
+- A link that cannot be resolved (missing file, `README.md` or other file that is not a document or a media file, path outside the collection, including the documents of other collections) only keeps its text, and `sake-cli search` and `sake-cli eval` report it as a warning.
+- The search only uses the alternative text of an image and its optional title (`![alternative text](images/window-size.png "title")`), not the image itself. Write an alternative text that says what the image shows, and describe in the text what the model must know: models receive the images only when they ask for them (`load_docs` with `images`), and many local models cannot read images. See the [Sake specification](https://github.com/Ircam-RnD/agentic-composition-docs/blob/main/specifications/Sake.md#45-images).
 
 ## Contributing resources
 
@@ -74,20 +96,23 @@ Each collection can include a `queries.json` file with representative user queri
 }
 ```
 
-- `document` is the document name (relative path without extension). `section` is optional and matches the last headings of a section (for instance `Window Size` matches `Parameters > Window Size`).
+- `document` is the document name (relative path without extension, with `/` between directories). `section` is optional and matches the last headings of a section, as whole headings (for instance `Window Size` matches `Parameters > Window Size`, but `Size` does not).
+- A reference belongs to the collection of the `queries.json` file, unless it has a `collection` field with the identifier of another collection, for instance `{"collection": "partiels", "document": "Spectrogram", "section": "Window Size"}` in the queries of a practice.
+- A query whose reference matches no section (for instance a misspelled document) is reported as invalid.
 - A query succeeds when a relevant section is ranked at or before `maxRank` (default `5`) and no `notRelevant` section is ranked before it.
-- A query with an empty `relevant` list checks that nothing is returned for an unrelated request.
+- A query with an empty `relevant` list checks that nothing is returned for an unrelated request (it cannot have `notRelevant` sections).
+- A query is reported as invalid when a reference matches no section, when `maxRank` exceeds the maximum number of results of the search (10 by default), or when a section is both relevant and not relevant.
 - Write queries the way users would phrase them, including in French, and add a few queries per document.
 
 ## Releases
 
-Sake does not read the `main` branch: it installs the **releases** of this repository, like software updates, and keeps them for offline use. Changes merged into `main` reach users only when a release is published.
+Sake does not read the `main` branch: it installs the **releases** of this repository (its *online collections*), like software updates, and keeps them for offline use. Changes merged into `main` reach users only when a release is published.
 
 - Releases are GitHub releases tagged with a semantic version: `vMAJOR.MINOR.PATCH`.
   - `MAJOR`: change of the format (layout, `collection.json`, `queries.json`). Sake only installs the major versions it supports.
   - `MINOR`: new collections or documents.
   - `PATCH`: corrections of existing documents.
-- Pre-releases (for instance `v1.3.0-beta.1`, marked as *pre-release* on GitHub) are only installed by users who enabled *Include pre-releases* in Sake. Use them to test new documents with a few users.
+- Pre-releases (for instance `v1.3.0-beta.1`, marked as *pre-release* on GitHub) are only installed by users who enabled *Include Pre-releases* in the *Online Collections* menu of Sake (the gear icon of its collections). Use them to test new documents with a few users.
 - Before publishing a release, run the evaluation of the judged queries (`sake-cli eval`) and check that the results did not degrade.
 
 ## Examples and testing
@@ -100,10 +125,15 @@ Examples of Markdown resource files for Partiels are available in the Partiels r
 
 With Partiels, resources can be tested without modifying the application: add Markdown files to the `Context` directory (revealed from the agent settings), click the reload button, and check what `search_docs` returns for representative queries. You can try this feature with the [latest development version](https://github.com/orgs/Ircam-Partiels/discussions/348).
 
-With Sake, add your local clone (or a single collection directory) as a local source to test documents before publishing them, use the *Search tester* window to inspect the scores of a query, or run the evaluation from the command line:
+With Sake, add a collection directory of your local clone (a directory with a `collection.json` file) as a local collection, with the `+` icon of the collections, to test its documents before publishing them (it replaces the collection of the installed release with the same identifier, and Sake indexes it again when you save a file; *Dereference the Local Collection*, in the menu of its row, removes it from Sake without deleting its files). Use *Test Queries…* to inspect the scores of a query, *Evaluate Collections…* to evaluate the judged queries of a collection (with the collections that its queries reference), or run the evaluation from the command line, which also accepts the whole clone:
 
 ```sh
 sake-cli eval path/to/agentic-composition-rag-resources            # all collections
 sake-cli eval path/to/agentic-composition-rag-resources --collections partiels
-sake-cli search "How do I display a spectrogram?" --source path/to/agentic-composition-rag-resources
+sake-cli search "How do I display a spectrogram?" --source path/to/agentic-composition-rag-resources --content
 ```
+
+- `eval` prints a Markdown report (or JSON with `--format json`, in a file with `--output`): for each query, the rank, the score, and the distance of the expected section, and for the failed queries the stage where the section was lost and the sections returned instead. Its exit code is 1 if a query fails or is invalid.
+- `search` lists the results and the discarded candidates of a query, with their scores (`--content` also shows the text of the chunks). Use it to understand why a section is not found: a section discarded because of its distance is not similar enough to the query (try the words of the users in the headings and the text), a section discarded because of its score is similar but judged not relevant by the reranker.
+- `sake-cli serve --source path/to/agentic-composition-rag-resources` serves your local clone to the MCP clients (at `http://127.0.0.1:3940/mcp`, or through `sake-cli mcp` for the stdio clients) without the application, so that you can try your documents in a conversation with a model before publishing them.
+- The models are the default models of Sake (installed in its `Models` directory), with the thresholds calibrated for them (see the [Sake specification](https://github.com/Ircam-RnD/agentic-composition-docs/blob/main/specifications/Sake.md#52-retrieval-parameters)).
