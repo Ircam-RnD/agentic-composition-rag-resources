@@ -1,0 +1,10 @@
+{
+  "id": "analysis-transcription",
+  "title": "Analysis Transcription",
+  "description": "Workflows that turn audio analyses (partials, chords, markers) into scores, lists, or synthesis data for applications such as OpenMusic and MuseScore: analysis in Partiels, conversion of the results, and writing in the target application.",
+  "authors": [
+    "Claudia Jane Scroccaro - IRCAM",
+    "Marco Stroppa - IRCAM",
+    "Pierre Guillot - IRCAM"
+  ]
+}

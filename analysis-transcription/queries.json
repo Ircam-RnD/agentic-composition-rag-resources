@@ -1,0 +1,569 @@
+{
+  "queries": [
+    {
+      "query": "Quels outils pour transformer une analyse audio en partition ou en données pour la synthèse ?",
+      "relevant": [
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow by goal"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Can I export the partials of a sound to Max or Pd?",
+      "relevant": [
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Export to Pd, Max, or MIDI"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How can I get the partials of a bell sound into OpenMusic as lists?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow by goal"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Je veux analyser les partiels inharmoniques d'un gong et les exporter dans un fichier lisp pour OM",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow by goal"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Which plugin should I use to track the partials of an inharmonic sound in Partiels?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Run the inharmonic partial analysis in Partiels"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Why does one track of the inharmonic partial analysis contain several partials?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Understand the results of the partial tracks"
+        }
+      ]
+    },
+    {
+      "query": "Comment récupérer la fréquence, l'amplitude et la phase de chaque partiel pour une synthèse additive dans OpenMusic ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Partials layout: one list per partial"
+        }
+      ]
+    },
+    {
+      "query": "How do I export the results of the partial tracks as CSV files?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Save the partials as CSV files"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Where does Partiels save the CSV files of the tracks, and why can't the agent read them?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Save the partials as CSV files"
+        }
+      ]
+    },
+    {
+      "query": "How many linked tracks should I create for the inharmonic partial analysis?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Adjust the number of linked tracks"
+        },
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Ask the user before the inharmonic partial analysis"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "La dernière piste des partiels a des résultats, faut-il augmenter le nombre de pistes liées ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Adjust the number of linked tracks"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I hide the weak partials below -60 dB with the extra thresholds before the export?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the inharmonic partials of a sound",
+          "section": "Check the partials with the user"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Is there a script to convert the CSV files of Partiels into a LISP list?",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Convert the CSV files into a LISP file"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Input CSV files of the conversion script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment convertir les fichiers CSV de Partiels en liste LISP ?",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Convert the CSV files into a LISP file"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Input CSV files of the conversion script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I write the frequencies in midicents and the amplitudes in dB with the conversion script?",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Options of the conversion script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "What is the format of the LISP list of a partial with its times, frequencies, amplitudes and phases?",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Partials layout: one list per partial"
+        },
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Write the LISP file without the script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Je veux voir les partiels d'un son comme une partition dans un chord-seq d'OpenMusic",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Chord-seq layout: the partials as a score"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I load a LISP file of partials in OM# with a textbuffer?",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Load the LISP file in OpenMusic"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "The conversion script says that the file is not a partial track",
+      "relevant": [
+        {
+          "document": "Applications/OpenMusic/How to export partials into OpenMusic as LISP lists",
+          "section": "Errors of the conversion script"
+        }
+      ]
+    },
+    {
+      "query": "How can I turn the partials of a sound into chords in a score, like spectral music?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow by goal"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Je veux extraire les partiels d'un son pour générer des accords et les écrire dans MuseScore",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow by goal"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Should I use Chord Partial or Harmonic Partial to analyze a bell sound?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes",
+          "section": "Choose between Chord Partial and Harmonic Partial"
+        }
+      ]
+    },
+    {
+      "query": "How do I define the time regions of the chords with a transient detection?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes",
+          "section": "Detect the chord regions with the transients"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "One partial is several octaves above the others, is it an error?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes",
+          "section": "Check the partials of each chord"
+        }
+      ]
+    },
+    {
+      "query": "How do I convert a frequency in Hz into a MIDI note, with quarter tones?",
+      "relevant": [
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Convert the frequencies into MIDI notes"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment convertir l'amplitude d'un partiel en vélocité MIDI ?",
+      "relevant": [
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Convert the amplitudes into decibels and velocities"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I estimate the tempo and the time signature from the beat markers?",
+      "relevant": [
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Estimate the tempo and the meter"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment quantifier le rythme des accords détectés sur une grille de croches ?",
+      "relevant": [
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Quantize the onsets and the durations of the chords"
+        }
+      ]
+    },
+    {
+      "query": "How do I export the spectral chords into a MusicXML file to open in MuseScore?",
+      "relevant": [
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Write the MusicXML file"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Extract the chord table with the MusicXML script"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment écrire des quarts de ton dans la partition MusicXML ?",
+      "relevant": [
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Options of the MusicXML script"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "How the MusicXML script builds the score"
+        },
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Quantize the onsets and the durations of the chords"
+        },
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Convert the frequencies into MIDI notes"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I remove a wrong note or correct an octave before the score is written?",
+      "relevant": [
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Validate and edit the chords with the user"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Quel tempo utilise le script MusicXML quand il n'y a pas de piste de beats ?",
+      "relevant": [
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "How the MusicXML script builds the score"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Options of the MusicXML script"
+        },
+        {
+          "document": "Conversions/How to convert partials into notes and rhythms",
+          "section": "Estimate the tempo and the meter"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "The MusicXML script says that the file is not a partial track",
+      "relevant": [
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Errors of the MusicXML script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Where should I save the beat track for the score conversion?",
+      "relevant": [
+        {
+          "document": "Analyses/How to analyze the partials of chords and single notes",
+          "section": "Save the chord partials as CSV files"
+        },
+        {
+          "document": "Applications/MusicXML/How to export chords into a MusicXML score",
+          "section": "Errors of the MusicXML script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How can I realign the MT3 drum markers on the transients in Partiels?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Je veux synchroniser les beats de Beat This sur la détection des transitoires",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I move a marker track to the closest markers of another track?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Pair the markers with the reference markers"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Pourquoi la détection des transitoires a-t-elle moins de marqueurs que ceux affichés dans les résultats bruts ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Hidden markers of the transient detection"
+        }
+      ]
+    },
+    {
+      "query": "Which tolerance should I use to snap markers onto the reference markers?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Pair the markers with the reference markers"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How to replace the results of a marker track with the synchronized markers?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Write the synchronized markers into the track"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment lire les résultats d'une piste de marqueurs de plusieurs canaux ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Read the results of the tracks"
+        }
+      ]
+    },
+    {
+      "query": "Les analyses de tempo ne fonctionnent pas bien dans Partiels, comment créer une piste de beats à partir des résultats de MT3 Drums ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow for markers and beats"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Beat This! counts twice too fast and makes bars of one beat, how do I get the right tempo?",
+      "relevant": [
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits"
+        },
+        {
+          "document": "Overview of the analysis transcription workflows",
+          "section": "Choose a workflow for markers and beats"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "How do I create an empty marker track and write the beats into it?",
+      "relevant": [
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits",
+          "section": "Write the beats into a new marker track"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Comment le script choisit-il la pulsation et le premier temps de la mesure ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits",
+          "section": "How the beat script finds the beats"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "The beats are at 180 BPM but the music is at 90 BPM, how do I change the beat level?",
+      "relevant": [
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits",
+          "section": "Check the beats with the user"
+        },
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits",
+          "section": "Errors of the beat script"
+        },
+        {
+          "document": "Analyses/How to create beat and bar markers from the drum hits",
+          "section": "Options of the beat script"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Les marqueurs de MT3 sont en retard de 40 ms, comment compenser la latence avant le recalage ?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Pair the markers with the reference markers"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Is there a script to snap the drum markers onto the transients?",
+      "relevant": [
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track",
+          "section": "Pair the markers with the reference markers"
+        },
+        {
+          "document": "Analyses/How to synchronize marker tracks on the transients of a reference track"
+        }
+      ],
+      "maxRank": 3
+    },
+    {
+      "query": "Quels sont les horaires d'ouverture de la bibliothèque ?",
+      "relevant": []
+    },
+    {
+      "query": "Quelle est la recette de la blanquette de veau ?",
+      "relevant": []
+    }
+  ]
+}
